@@ -100,23 +100,22 @@ The Pegasus code supports both, Simple Object Avoidance in Loiter and AltHold fl
 
 Connect to the autopilot with a ground station (i.e. Mission Planner) and check that the following parameters are set, assuming the Mavlink connectivity between the TX2 and the Pixhawk is operational via APSync:
 
-> PRX_TYPE = 2: for MAVLink
-> AVOID_ENABLE = 7: “All” to use all sources of barrier information including “Proximity” sensors
+* PRX_TYPE = 2: for MAVLink
+* AVOID_ENABLE = 7: “All” to use all sources of barrier information including “Proximity” sensors
 
 Example of specifics for Loiter and AltHold mode:
-
-> AVOID_MARGIN = 1.5: How many meters from the barrier the vehicle will attempt to stop or try to slide along it
-> AVOID_BEHAVE = 0: Whether the vehicle should simply Stop (1) in front of the barrier or Slide (0) around it
-> AVOID_DIST_MAX = 1.5: How far from a barrier the vehicle starts leaning away from the barrier in AltHold
-> AVOID_ANGLE_MAX = 3000: How far the vehicle will try to lean away from the barrier
+* AVOID_MARGIN = 1.5: How many meters from the barrier the vehicle will attempt to stop or try to slide along it
+* AVOID_BEHAVE = 0: Whether the vehicle should simply Stop (1) in front of the barrier or Slide (0) around it
+* AVOID_DIST_MAX = 1.5: How far from a barrier the vehicle starts leaning away from the barrier in AltHold
+* AVOID_ANGLE_MAX = 3000: How far the vehicle will try to lean away from the barrier
 
 ### Bendy Ruler Configuration
 In Auto, Guided, and RTL modes, Copter 4.0 (and higher) support “BendyRuler” for path planning around obstacles and fences. The BendyRuler algorithm probes around the vehicle in many directions looking for open spaces and then tries to pick the direction that is sufficiently open while also moving the vehicle towards the final destination. Details see here: https://ardupilot.org/copter/docs/common-oa-bendyruler.html
 
 Example configuration for Bendy Ruler:
-> OA_TYPE = 1 Enable BendyRuler
-> OA_LOOKAHEAD = 15 : It is the distance (in meters) ahead of the vehicle that should be probed. Obstacles further than this far away will be ignored. 15m is the max reliable distance with the ZED.
-> OA_MARGIN_MAX = 2 : the distance (in meters) that the vehicle should stay away from obstacles. 2m is a typical value.
+* OA_TYPE = 1 Enable BendyRuler
+* OA_LOOKAHEAD = 15 : It is the distance (in meters) ahead of the vehicle that should be probed. Obstacles further than this far away will be ignored. 15m is the max reliable distance with the ZED.
+* OA_MARGIN_MAX = 2 : the distance (in meters) that the vehicle should stay away from obstacles. 2m is a typical value.
 
 ## Groundcontrol Station (GCS) Setup
 ### Use a PC/Laptop as GCS
