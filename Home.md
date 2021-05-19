@@ -9,7 +9,7 @@ The 3D ZED camera is mounted on a simple 1-axis [gimbal] (https://github.com/mtb
 ## Software
 ### Jetson setup
 The NVIDIA Jetson platform is used to run most of the components, such as YOLO, the ZED inference, the controller, and video streaming. Install Jetpack 4.4.x by using the Nvidia SDKmanager. If you are using the Auvidea J120 breakout board, you need to apply some kernel patches as described on the Auvidea homepages.
-Install the ZED SDK and Python API from the ZED homepage.
+Install the ZED SDK and Python API from the ZED homepage, install ROS Melodic (full installation), Python3, cvbridge and Darknet/yolo (full list see the readme file) as described in the respective installation instructions.
 
 > **Important:** you need to have **apsync** installed in order to have all drone communication set up correctly. Code and instructions can be found [here](https://github.com/mtbsteve/companion/blob/master/Nvidia_JTX2_JP44/Ubuntu/1_create_base_image_tx2_JP44.txt)
 
