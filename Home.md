@@ -15,7 +15,7 @@ Install the ZED SDK and Python API from the ZED homepage.
 
 The Arducopter wiki describes how to connect the Jetson with the Pixhawk [here](http://ardupilot.org/dev/docs/companion-computer-nvidia-tx2.html) and how to configure Arducopter to communicate with the TX2.
 
-> **Do not install the TX2 image file referenced in the Arducopter wiki since its outdated.**
+> **Do not install the TX2 image file referenced in the Arducopter wiki since its based on an outdated Jetpack version and will not work with this code**
 
 apsync creates a WiFi access point with both SSID and password set as `ardupilot` on the TX2. Instead of using the bulky wifi antennas supplied with the TX2 development board, you may add a small WiFi antenna to your Jetson board, such as a [ Taoglas Limited FXP522.A.07.A.001 dual channel 3dBi](https://www.digikey.ca/product-detail/en/taoglas-limited/FXP522.A.07.A.001/931-1370-ND/5120270) antenna which is very small and can lay flat on one part of your drone's surface and also is powerful enough to be able to connect to Jetson module using WiFi within LOS.
 
@@ -61,5 +61,56 @@ rosrun zed_yolo zed_yolo_node.py
 # launch the Mavlink communication node
 rosrun zed_yolo zed_ros_to_mavlink.py
 ```
-## Control
+### Stream video from the ROS image nodes
+In order to stream video to your GCS, you may install a ROS image node streamer. I am using the ROS to RTSP streamer from here:
+```
+cd $CATKIN_WS
+git clone https://github.com/CircusMonkey/ros_rtsp.git
+catkin build ros_rtsp
+```
+Before you build the project, please replace the `image2rtsp.cpp` source file with the version included in the `redtail/tools/ros2rtsp_patches` directory. This patch includes the required changes to the gstreamer pipeline to display the video stream on all rtsp players correctly.
+
+Edit the configuration file located at `$CATKIN_WS/src/ros_rtsp/config/stream_setup.yaml` and enter the following mountpoints at the end of the file:
+```
+  stream-zed_camera:
+    type: topic
+    source: /darknet_ros/color_image
+    mountpoint: /zedimage
+    caps: video/x-raw,framerate=10/1,width=1280,height=720
+    bitrate: 300
+
+  stream-zed_ros_yolo:
+    type: topic
+    source: /darknet_ros/detection_image
+    mountpoint: /zedyolo
+    caps: video/x-raw,framerate=10/1,width=1280,height=720
+    bitrate: 300
+
+```
+Set the following rtsp pipeline in your ground control station (eg QGC, SOLEX or Mission Planner) on your PC or Tablet computer:
+```
+rtsp://10.0.1.128:8554/<your mountpoint>
+```
+For the mountpoint, enter the name you have defined in the `stream_setup.yaml` file above.
+
+## Groundcontrol Station (GCS) Setup
+### Use a PC/Laptop as GCS
+As Ground Control software, you may use Q-GroundControl or Mission Planner.
+
+### Use an Android device as GCS
+Once you have set up and tested everything, you may use an Android device as GCS. Benefit is you do not need to carry a laptop around. As GCS, you may use QGroundControl or Solex.
+Both apps can be found on GooglePlay. While QGroundControl can be downloaded for free, I strongly recommend Solex since it provides all the means to embed the various ROS controls to start/stop nodes, to control cameras, and to handle joystick input. See chapter [Usage of SolexCC](https://github.com/mtbsteve/redtail/wiki/Usage-of-Solex-CC-to-create-custom-controls) on how Solex can be used in this project.
+
 You may use Solex as your groundstation along with SolexCC to start/stop the different nodes. 
+As a prerequisite, you need to install rosnodejs via npm on the TX2.
+> **Note:** There is a known incompatibility between npm and ROS. Once you install ROS, it automatically deinstalls npm, and vice versa due to an incompatibility in libssl1.0 which is being used by both packages.
+
+Workaround: 
+```
+sudo apt-get install nodejs-dev node-gyp libssl1.0-dev
+sudo apt-get install npm
+npm install rosnodejs
+# then reinstall ROS (melodic):
+sudo apt install ros-melodic-desktop # you need to reinstall all needed ROS packages!
+```
+You find the adopted workers for this project in the solexcc_workers directory: https://github.com/mtbsteve/pegasus/tree/master/solexcc_workers
