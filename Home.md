@@ -113,9 +113,9 @@ AVOID_ANGLE_MAX = 3000: How far the vehicle will try to lean away from the barri
 In Auto, Guided, and RTL modes, Copter 4.0 (and higher) support “BendyRuler” for path planning around obstacles and fences. The BendyRuler algorithm probes around the vehicle in many directions looking for open spaces and then tries to pick the direction that is sufficiently open while also moving the vehicle towards the final destination. Details see here: https://ardupilot.org/copter/docs/common-oa-bendyruler.html
 
 Example configuration for Bendy Ruler:
-OA_TYPE = 1 (BendyRuler). You may need to refresh parameters after changing this to see the parameters below.
-OA_BR_LOOKAHEAD : This parameter is called “OA_LOOKAHEAD” before Copter and Rover 4.1. It is the distance (in meters) ahead of the vehicle that should be probed. Obstacles further than this far away will be ignored. This should be long enough that the path around obstacles can be “seen” but not too long or the vehicle will be overly cautious and not enter areas with a lot of obstacles. 5m is typical.
-OA_MARGIN_MAX : the distance (in meters) that the vehicle should stay away from obstacles. 2m is a typical value.
+OA_TYPE = 1 Enable BendyRuler
+OA_LOOKAHEAD = 15 : It is the distance (in meters) ahead of the vehicle that should be probed. Obstacles further than this far away will be ignored. 15m is the max reliable distance with the ZED.
+OA_MARGIN_MAX = 2 : the distance (in meters) that the vehicle should stay away from obstacles. 2m is a typical value.
 
 ## Groundcontrol Station (GCS) Setup
 ### Use a PC/Laptop as GCS
