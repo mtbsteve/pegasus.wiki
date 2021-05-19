@@ -99,7 +99,7 @@ As Ground Control software, you may use Q-GroundControl or Mission Planner.
 
 ### Use an Android device as GCS
 Once you have set up and tested everything, you may use an Android device as GCS. Benefit is you do not need to carry a laptop around. As GCS, you may use QGroundControl or Solex.
-Both apps can be found on GooglePlay. While QGroundControl can be downloaded for free, I strongly recommend Solex since it provides all the means to embed the various ROS controls to start/stop nodes, to control cameras, and to handle joystick input. See chapter [Usage of SolexCC](https://github.com/mtbsteve/redtail/wiki/Usage-of-Solex-CC-to-create-custom-controls) on how Solex can be used in this project.
+Both apps can be found on GooglePlay. While QGroundControl can be downloaded for free, I strongly recommend Solex since it provides all the means to embed the various ROS controls to start/stop nodes, to control cameras, and to handle joystick input. See the project Redtail chapter [Usage of SolexCC](https://github.com/mtbsteve/redtail/wiki/Usage-of-Solex-CC-to-create-custom-controls) on how Solex can be used also in this project. The workers are similar, however adopted to the functionality of this project.
 
 You may use Solex as your groundstation along with SolexCC to start/stop the different nodes. 
 As a prerequisite, you need to install rosnodejs via npm on the TX2.
@@ -114,3 +114,9 @@ npm install rosnodejs
 sudo apt install ros-melodic-desktop # you need to reinstall all needed ROS packages!
 ```
 You find the adopted workers for this project in the solexcc_workers directory: https://github.com/mtbsteve/pegasus/tree/master/solexcc_workers
+
+### Supported SolexCC Functionality
+- Start Panel: start/stop of the ZED wrapper and ros2rtsp video streaming
+- Start Panel: start/stop of the mavlink distance messaging
+- Control Screen: Switch between video streams for distance measuring and yolo object detection
+- Control Screen: Camera controls for video recording and for taking pictures
