@@ -45,11 +45,22 @@ This project provides two ROS nodes, `zed_yolo zed_yolo_node.py` and `zed_yolo z
 ```
 /darknet_ros/color_image the left camera image with the distance to the next obstacle information in the the center of the image
 /darknet_ros/detection_image  the yolo view with the detected objects marked with a bounding box and average distance information from the camera
-/darknet_ros/distance_array  the information needed by the OBSTACLE_DISTANCE function of Mavlink
+/darknet_ros/distance_array  the information needed by the OBSTACLE_DISTANCE function of Mavlink packaged into a ROS LaserScan message
+/darknet_ros/nine_sector_image the ZED depth view divided into 9 sectors including the display of the median depth of each sector
+/darknet_ros/9sectorarray  the information needed by the OBSTACLE_DISTANCE_3D function of Mavlink packaged into a ROS PointCloud message
 ```
 The image topics can be streamed with the ROS to RTSP node to any RTSP video stream capable ground station, eg QGroundControl, Mission Planner or Solex.
 
-The `zed_yolo zed_ros_to_mavlink.py` node reads from the /darknet_ros/distance_array topic and passes the information on to the Flight Controller.
+The `zed_yolo zed_ros_to_mavlink.py` node reads from the /darknet_ros/distance_array and /darknet_ros/9sectorarray topic and passes the information on to the Flight Controller.
+
+Adopt the following darknet/yolo variables in the zed_yolo_nodes.py file according to your darknet installation:
+```
+lib = CDLL("/home/apsync/GitHub/darknet/libdarknet.so", RTLD_GLOBAL)
+darknet_path="/home/apsync/GitHub/darknet/"
+config_path = darknet_path + "cfg/yolov4-tiny.cfg"
+weight_path = darknet_path + "yolov4-tiny.weights"
+meta_path = darknet_path + "cfg/coco.data"
+```
 
 To start:
 ```
@@ -78,7 +89,14 @@ Edit the configuration file located at `$CATKIN_WS/src/ros_rtsp/config/stream_se
     mountpoint: /zedimage
     caps: video/x-raw,framerate=10/1,width=1280,height=720
     bitrate: 300
-
+ 
+  stream-zed_ros_depth:
+    type: topic
+    source: /darknet_ros/nine_sector_image
+    mountpoint: /zed9sectors
+    caps: video/x-raw,framerate=10/1,width=1280,height=720
+    bitrate: 300
+ 
   stream-zed_ros_yolo:
     type: topic
     source: /darknet_ros/detection_image
