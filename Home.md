@@ -32,13 +32,15 @@ Mode = Normal
 Address = 127.0.0.1
 Port = 14855
 ```
+For the ROS installation, make sure you have set it up for Python3. Please see here on how to do this for ROS Melodic and cv_bridge: [how-to-setup-ros-with-python-3](https://medium.com/@beta_b0t/how-to-setup-ros-with-python-3-44a69ca36674)
 
 Next, create a catkin workspace and navigate to the src directory:
 ```
 cd $CATKIN_WS/src
 git clone --recursive https://github.com/mtbsteve/pegasus.git
+mv pegasus zed_yolo
 cd ..
-catkin build pegasus -DCMAKE_BUILD_TYPE=Release
+catkin build zed_yolo -DCMAKE_BUILD_TYPE=Release
 ```
 This project provides two ROS nodes, `zed_yolo zed_yolo_node.py` and `zed_yolo zed_ros_to_mavlink.py`. The first node generates a point cloud and the left camera image from by the ZED camaera stereo images. It runs the darknet-yolo detection and creates three ROS topics:
 ```
