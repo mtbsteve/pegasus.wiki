@@ -136,6 +136,21 @@ Example configuration for Bendy Ruler:
 * OA_LOOKAHEAD = 15 : It is the distance (in meters) ahead of the vehicle that should be probed. Obstacles further than this far away will be ignored. 15m is the max reliable distance with the ZED.
 * OA_MARGIN_MAX = 2 : the distance (in meters) that the vehicle should stay away from obstacles. 2m is a typical value.
 
+### Arducopter 4.1 and higher
+Arducopter 4.1 onwards supports a 3D Object Database. To enable, edit the file `zed_ros_to_mavlink.py` and set the value for ac_version_41 to True.
+```
+# enable only if you are on Arducopter 4.1 or higher
+ac_version_41 = True
+```
+In flightmode Loiter, Guided, RTL, Auto the new 3D object avoidance is used. In AltHold the old obstacle distance functionality is supported. Therefore, the depth array as retrieved from the camera is divided into a 3x3 grid. The smallest depth in each grid is stored and converted into a body-frame XYZ vector. This vector is packed into a mavlink message OBSTACLE_DISTANCE_3D and sent to Flight Controller.
+
+![The 3x3 grid with the different median obstacle distances as shown in the Solex App:](https://github.com/mtbsteve/pegasus/images/Screenshot_20220218-132534.png)
+
+The corresponding proximity view in MissionPlanner:
+![The corresponding proximity view in MissionPlanner](https://https://github.com/mtbsteve/pegasus/blob/master/images/image001.png)
+
+
+
 ## Groundcontrol Station (GCS) Setup
 ### Use a PC/Laptop as GCS
 As Ground Control software, you may use Q-GroundControl or Mission Planner.
