@@ -144,10 +144,10 @@ ac_version_41 = True
 ```
 In flightmode Loiter, Guided, RTL, Auto the new 3D object avoidance is used. In AltHold the old obstacle distance functionality is supported. Therefore, the depth array as retrieved from the camera is divided into a 3x3 grid. The smallest depth in each grid is stored and converted into a body-frame XYZ vector. This vector is packed into a mavlink message OBSTACLE_DISTANCE_3D and sent to Flight Controller.
 
-![The 3x3 grid with the different median obstacle distances as shown in the Solex App:](https://github.com/mtbsteve/pegasus/images/Screenshot_20220218-132534.png)
+![The 3x3 grid with the different median obstacle distances as shown in the Solex App:](https://github.com/mtbsteve/pegasus/blob/master/images/Screenshot_20220218-132534.png)
 
 The corresponding proximity view in MissionPlanner:
-![The corresponding proximity view in MissionPlanner](https://https://github.com/mtbsteve/pegasus/blob/master/images/image001.png)
+![The corresponding proximity view in MissionPlanner](https://github.com/mtbsteve/pegasus/blob/master/images/image001.png)
 
 
 
